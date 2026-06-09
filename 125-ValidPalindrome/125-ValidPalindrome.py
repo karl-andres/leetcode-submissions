@@ -1,28 +1,9 @@
-# Last updated: 5/10/2026, 5:00:48 PM
-class Solution:
-    def isPalindrome(self, s: str) -> bool:
-        filtered_string = ""
-
-        for c in s:
-            if c.isalnum():
-                filtered_string += c.lower()
-        
-        length_string = len(filtered_string)
-        l = 0
-        r = len(filtered_string) - 1
-        if length_string % 2 == 0:
-            while l < r:
-                if filtered_string[l] != filtered_string[r]:
-                    return False
-                
-                l += 1
-                r -= 1
-        else:
-            while l <= r:
-                if filtered_string[l] != filtered_string[r]:
-                    return False
-                
-                l += 1
-                r -= 1
-        
-        return True
+# Last updated: 6/8/2026, 8:41:16 PM
+1class Solution:
+2    def isPalindrome(self, s: str) -> bool:
+3        stack = []
+4        for c in s:
+5            if c.isalnum():
+6                stack.append(c.lower())
+7        
+8        return stack[::-1] == stack
