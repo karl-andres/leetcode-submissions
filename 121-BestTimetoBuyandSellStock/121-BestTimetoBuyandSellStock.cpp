@@ -1,10 +1,10 @@
-// Last updated: 11/4/2026, 10:09:21 PM
+// Last updated: 11/4/2026, 10:10:20 PM
 1class Solution {
 2public:
 3    int maxProfit(vector<int>& prices) {
 4        int l = 0;
 5        int mx = 0;
-6        for (int r = 0; r < prices.size(); r++) {
+6        for (int r = 1; r < prices.size(); r++) {
 7            if (prices[r] < prices[l]) {
 8                l = r;
 9                continue;
