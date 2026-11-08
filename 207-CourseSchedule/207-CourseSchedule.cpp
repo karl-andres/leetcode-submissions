@@ -1,4 +1,4 @@
-// Last updated: 11/7/2026, 7:45:32 PM
+// Last updated: 11/7/2026, 7:46:56 PM
 1#include <unordered_set>
 2#include <unordered_map>
 3#include <vector>
@@ -25,7 +25,7 @@
 24        return true;
 25    }
 26
-27    bool dfs(int node, unordered_set<int>& visiting, unordered_map<int, vector<int>>& adj_list, unordered_set<int>& safe) {
+27    bool dfs(int node, unordered_set<int>& visiting, const unordered_map<int, vector<int>>& adj_list, unordered_set<int>& safe) {
 28        if (visiting.count(node)) {
 29            return false;
 30        }
