@@ -1,4 +1,4 @@
-// Last updated: 11/8/2026, 12:10:31 AM
+// Last updated: 11/8/2026, 12:15:03 AM
 1/**
 2 * Definition for a binary tree node.
 3 * struct TreeNode {
@@ -13,18 +13,23 @@
 12class Solution {
 13public:
 14    int kthSmallest(TreeNode* root, int k) {
-15        vector<int> in_order;
-16        this->inorder(root, in_order);
-17        return in_order[k - 1];
-18    }
-19
-20    void inorder(TreeNode* node, vector<int>& in_order) {
-21        if (node == nullptr) {
-22            return;
-23        }
-24
-25        inorder(node->left, in_order);
-26        in_order.push_back(node->val);
-27        inorder(node->right, in_order);
-28    }
-29};
+15        int cnt = 0;
+16        int ans;
+17        this->inorder(root, cnt, ans, k);
+18        return ans;
+19    }
+20
+21    void inorder(TreeNode* node, int &cnt, int &ans, int &k) {
+22        if (node == nullptr) {
+23            return;
+24        }
+25
+26        this->inorder(node->left, cnt, ans, k);
+27        cnt++;
+28        if (cnt == k) {
+29            ans = node->val;
+30            return;
+31        }
+32        this->inorder(node->right, cnt, ans, k);
+33    }
+34};
