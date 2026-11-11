@@ -1,4 +1,4 @@
-// Last updated: 11/6/2026, 2:59:58 PM
+// Last updated: 11/11/2026, 5:29:49 PM
 1/**
 2 * Definition for a binary tree node.
 3 * struct TreeNode {
@@ -13,20 +13,17 @@
 12class Solution {
 13public:
 14    bool isSameTree(TreeNode* p, TreeNode* q) {
-15        // check structure
-16        if (p == nullptr && q == nullptr) {
-17            return true;
-18        } else if ((p == nullptr && q != nullptr) || (p != nullptr && q == nullptr)) {
-19            return false;
-20        }
+15        if (p == nullptr && q == nullptr) return true;
+16        if (p == nullptr || q == nullptr) return false;
+17        if (p->val != q->val) return false;
+18
+19        bool left = this->isSameTree(p->left, q->left);
+20        bool right = this->isSameTree(p->right, q->right);
 21
-22        // check vals
-23        if (p->val != q->val) {
-24            return false;
-25        }
-26
-27        // check if subtrees match if so, then whole thing really is just
-28        // check root val, do left and right subtree match?
-29        return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
-30    }
-31};
+22        if (left == true && right == true) {
+23            return true;
+24        } else {
+25            return false;
+26        }
+27    }
+28};
